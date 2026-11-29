@@ -1,0 +1,64 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, sans-serif; background: #0f172a; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+
+.scene { display: flex; align-items: center; justify-content: center; }
+
+.player {
+  width: 300px; background: #1e293b;
+  border-radius: 24px; padding: 24px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+  border: 1px solid rgba(255,255,255,0.07);
+  display: flex; flex-direction: column; gap: 18px;
+}
+
+.album {
+  width: 100%; aspect-ratio: 1;
+  border-radius: 16px; overflow: hidden;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899, #f97316);
+  background-size: 300% 300%;
+  animation: albumShift 6s ease infinite;
+  position: relative; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 32px rgba(99,102,241,0.4);
+}
+@keyframes albumShift { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
+
+.vinyl {
+  width: 60px; height: 60px; border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #1e293b 12px, transparent 12px),
+              repeating-conic-gradient(rgba(255,255,255,0.04) 0deg, rgba(0,0,0,0.08) 10deg);
+  border: 3px solid rgba(255,255,255,0.1);
+  animation: spin 4s linear infinite paused;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.vinyl.spinning { animation-play-state: running; }
+
+.meta { display: flex; align-items: center; justify-content: space-between; }
+.track-name { font-size: 16px; font-weight: 700; color: #f1f5f9; }
+.artist     { font-size: 13px; color: #64748b; margin-top: 2px; }
+.like-btn { background: none; border: none; cursor: pointer; color: #475569; padding: 4px; transition: color 0.15s; }
+.like-btn.liked { color: #ef4444; }
+.like-btn.liked svg { fill: #ef4444; }
+
+.progress-wrap { display: flex; align-items: center; gap: 8px; }
+.time { font-size: 11px; color: #475569; white-space: nowrap; }
+.progress-track { flex: 1; height: 4px; background: #334155; border-radius: 4px; cursor: pointer; position: relative; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, #6366f1, #8b5cf6); border-radius: 4px; position: relative; transition: width 0.5s linear; }
+.thumb { position: absolute; right: -5px; top: 50%; transform: translateY(-50%); width: 10px; height: 10px; border-radius: 50%; background: #fff; box-shadow: 0 0 6px rgba(99,102,241,0.8); }
+
+.controls { display: flex; align-items: center; justify-content: space-between; }
+.ctrl-btn { background: none; border: none; cursor: pointer; color: #475569; padding: 6px; border-radius: 8px; transition: color 0.15s, background 0.15s; }
+.ctrl-btn:hover { color: #f1f5f9; background: #334155; }
+
+.play-btn {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  border: none; cursor: pointer; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 20px rgba(99,102,241,0.5);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.play-btn:hover { transform: scale(1.05); box-shadow: 0 6px 24px rgba(99,102,241,0.7); }
+
+.volume-row { display: flex; align-items: center; gap: 8px; }
+.volume-row svg { flex-shrink: 0; color: #475569; }
+.vol-slider { flex: 1; -webkit-appearance: none; height: 3px; background: #334155; border-radius: 3px; outline: none; cursor: pointer; accent-color: #6366f1; }
